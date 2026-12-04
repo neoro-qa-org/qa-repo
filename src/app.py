@@ -1,6 +1,6 @@
 def total(items):
     count = 0
-    for i in range(len(items) - 1):
+    for i in range(len(items)):
         count += items[i]
     return count
 
