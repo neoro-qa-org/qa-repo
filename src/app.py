@@ -6,4 +6,4 @@ def total(items):
 
 
 def greet(name):
-    return f'Hello, {name}'
+    return f'Welcome, {name}'
