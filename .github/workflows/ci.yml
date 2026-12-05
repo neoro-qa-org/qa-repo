@@ -28,6 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Run tests
+        shell: bash
         run: python tests/check.py | tee coverage.txt
       - name: Upload coverage
         if: always()
