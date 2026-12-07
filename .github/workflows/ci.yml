@@ -33,6 +33,7 @@ jobs:
           key: pip-${{ github.ref_name }}-${{ github.run_id }}
       - name: Lint
         run: |
+          mkdir -p ~/.cache/pip && date > ~/.cache/pip/lint-stamp
           echo "::warning file=src/app.py,line=1,title=missing docstring::total() has no docstring"
           echo "::notice file=src/app.py,line=8::greet() could use an f-string check"
           echo "lint: 2 findings, 0 errors"
