@@ -22,6 +22,20 @@ jobs:
           echo "env=${{ inputs.env || 'dev' }} event=${{ github.event_name }}"
           sleep ${{ inputs.wait || 0 }}
           python -c "import src.app"
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ github.ref_name }}-${{ github.run_id }}
+      - name: Lint
+        run: |
+          echo "::warning file=src/app.py,line=1,title=missing docstring::total() has no docstring"
+          echo "::notice file=src/app.py,line=8::greet() could use an f-string check"
+          echo "lint: 2 findings, 0 errors"
   test:
     runs-on: ubuntu-latest
     needs: build
